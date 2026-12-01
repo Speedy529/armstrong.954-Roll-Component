@@ -11,10 +11,10 @@ public interface RollKernel extends Standard<Roll> {
 
     Random DICE = new Random();
 
-    int roll();
-
     void addDie(int sides);
 
-    void removeDie();
+    int removeDie();
+
+    int totalDice();
 
 }

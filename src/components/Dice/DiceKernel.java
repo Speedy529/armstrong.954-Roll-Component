@@ -1,20 +1,34 @@
 package components.Dice;
 
-import java.util.Random;
-
 import components.standard.Standard;
 
 /**
  * Roll components with primary methods.
  */
-public interface DiceKernel extends Standard<Dice<T>>, Iterable<T> {
+public interface DiceKernel extends Standard<Dice>, Iterable<Die> {
 
-    Random DICE = new Random();
+    /**
+     * Adds a die with the specified number of sides to the collection.
+     *
+     * @param sides
+     * @param pos
+     */
+    void addDie(int sides, int pos);
 
-    void addDie(int sides);
+    /**
+     * Remove one die of the specified position from the collection.
+     *
+     * @requires dieCount(sides) > 0
+     * @param pos
+     * @return die at pos
+     */
+    Die removeDie(int pos);
 
-    T removeDie();
-
+    /**
+     * Returns the amount of dice in the collection.
+     *
+     * @return numDice
+     */
     int totalDice();
 
 }

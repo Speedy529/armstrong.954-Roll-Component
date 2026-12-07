@@ -5,9 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-import components.Dice.Dice.Die;
-
-public class Dice1<Die> extends DiceSecondary<Die> {
+public class Dice1 extends DiceSecondary {
 
     private List<Die> rep;
 
@@ -21,14 +19,14 @@ public class Dice1<Die> extends DiceSecondary<Die> {
 
     //TODO: Test Functionality
     @Override
-    public final Dice<Die> newInstance() {
-        /**
-         * try { return (Dice<SimpleDie>) this.getClass().getConstructor()
-         * .newInstance(); } catch (ReflectiveOperationException e) { throw new
-         * AssertionError("Invalid construction of type: " +
-         * String.valueOf(this.getClass())); }
-         */
-        return new Dice1<Die>();
+    public final Dice newInstance() {
+        try {
+            return (Dice) this.getClass().getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("Invalid construction of type: "
+                    + String.valueOf(e.getClass()));
+        }
+        //return new Dice1().newInstance();
     }
 
     @Override
@@ -36,12 +34,13 @@ public class Dice1<Die> extends DiceSecondary<Die> {
         this.createNewRep();
     }
 
-    public final void transferFrom(Dice<Die> in) {
+    @Override
+    public final void transferFrom(Dice in) {
         assert in != null : "Violation of: Source is not null";
         assert in != this : "Violation of: Source is not this.";
         assert in instanceof Dice1 : "Violation of: Source is type Dice1";
 
-        Dice1<Die> out = (Dice1<Die>) in;
+        Dice1 out = (Dice1) in;
         this.rep = out.rep;
         out.clear();
     }
@@ -60,6 +59,22 @@ public class Dice1<Die> extends DiceSecondary<Die> {
     @Override
     public final int totalDice() {
         return this.rep.size();
+    }
+
+    public final void rollAll() {
+        Iterator<Die> it = this.rep.iterator();
+        while (it.hasNext()) {
+            it.next().roll();
+        }
+    }
+
+    public final int currentValue() {
+        Iterator<Die> it = this.rep.iterator();
+        int result = 0;
+        while (it.hasNext()) {
+            result += it.next().value();
+        }
+        return result;
     }
 
     @Override

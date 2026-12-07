@@ -3,9 +3,7 @@ package components.Dice;
 import java.util.Iterator;
 import java.util.Random;
 
-import components.Dice.Dice.Die;
-
-public abstract class DiceSecondary<Die> implements Dice<Die> {
+public abstract class DiceSecondary implements Dice {
 
     public DiceSecondary() {
     }
@@ -32,7 +30,7 @@ public abstract class DiceSecondary<Die> implements Dice<Die> {
     public boolean equals(Object in) {
         boolean eq = false;
         if (in != null && in instanceof Dice) {
-            Dice<Die> inTested = (Dice<Die>) in;
+            Dice inTested = (Dice) in;
             Iterator<Die> thisIt = this.iterator();
             Iterator<Die> inIt = inTested.iterator();
             eq = this.totalDice() == inTested.totalDice();

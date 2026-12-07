@@ -1,6 +1,6 @@
 package components.Dice;
 
-public interface Dice<Die> extends DiceKernel {
+public interface Dice extends DiceKernel {
 
     /**
      * Returns the value of the die at pos.
@@ -39,7 +39,7 @@ public interface Dice<Die> extends DiceKernel {
 
         /**
          * Rolls the die and returns the value.
-         * 
+         *
          * @return new Die.value
          */
         int roll();

@@ -5,7 +5,7 @@ import components.standard.Standard;
 /**
  * Roll components with primary methods.
  */
-public interface DiceKernel extends Standard<Dice<Die>>, Iterable<Dice.Die> {
+public interface DiceKernel extends Standard<Dice>, Iterable<Dice.Die> {
 
     /**
      * Adds a die with the specified number of sides to the collection.

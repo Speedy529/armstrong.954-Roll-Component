@@ -10,8 +10,6 @@ public abstract class DiceSecondary<Die> implements Dice<Die> {
     public DiceSecondary() {
     }
 
-    // TODO: implement only the Dice methods + Object methods
-
     @Override
     public int value(int pos) {
         Iterator<Dice.Die> it = this.iterator();

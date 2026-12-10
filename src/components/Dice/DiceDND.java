@@ -3,31 +3,46 @@ package components.Dice;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
-import java.util.List;
 import java.util.NoSuchElementException;
 
+/**
+ * Dice component enhanced with some Dungeons and Dragons features.
+ *
+ */
 public class DiceDND extends DiceSecondary {
-
+    /**
+     * Sorts each Die in the Dice Collection by Die.value. pos 0 largest.
+     */
     private static class ValueSort implements Comparator<Dice.Die> {
         @Override
         public int compare(Die d1, Die d2) {
-            return Integer.compare(d1.value(), d2.value());
+            return Integer.compare(d2.value(), d1.value());
         }
     }
 
+    /**
+     * Die.value Comparator for keepHighLow.
+     */
     private static final ValueSort VALUESORT = new ValueSort();
+    /**
+     * Collection Representation.
+     */
+    private ArrayList<Die> rep;
 
-    private List<Die> rep;
-
+    /**
+     * Representation Constructor.
+     */
     private void createNewRep() {
         this.rep = new ArrayList<Die>();
     }
 
+    /**
+     * Public No-Argument Constructor.
+     */
     public DiceDND() {
         this.createNewRep();
     }
 
-    //TODO: Test Functionality
     @Override
     public final Dice newInstance() {
         try {
@@ -56,12 +71,17 @@ public class DiceDND extends DiceSecondary {
 
     @Override
     public final void addDie(int sides, int pos) {
+        assert 0 < sides : "Violation of: sides is greater than 0";
+        assert (0 <= pos) && (pos <= this
+                .totalDice()) : "Violation of: pos is in domain of this";
         Die in = new SimpleDie(sides);
         this.rep.add(pos, in);
     }
 
     @Override
     public final Die removeDie(int pos) {
+        assert (0 <= pos) && (pos < this
+                .totalDice()) : "Violation of: pos is in domain of this";
         return this.rep.remove(pos);
     }
 
@@ -75,6 +95,11 @@ public class DiceDND extends DiceSecondary {
         return new SimpleIt();
     }
 
+    /**
+     * Rolls every die in the Dice collection.
+     *
+     * @updates all SimpleDie helper objects.
+     */
     public final void rollAll() {
         Iterator<Die> it = this.rep.iterator();
         while (it.hasNext()) {
@@ -82,6 +107,11 @@ public class DiceDND extends DiceSecondary {
         }
     }
 
+    /**
+     * Returns the current value of the Dice collection.
+     *
+     * @return sum of Die.value
+     */
     public final int currentValue() {
         Iterator<Die> it = this.rep.iterator();
         int result = 0;
@@ -91,15 +121,37 @@ public class DiceDND extends DiceSecondary {
         return result;
     }
 
+    /**
+     * Adds multiple dice to the collection at the same time.
+     *
+     * @param numDice
+     *            number of dice to add
+     * @param sides
+     *            sides of dice to add
+     * @requires 0 <= numDice, 0 < sides
+     */
     public final void addDice(int numDice, int sides) {
+        assert 0 <= numDice : "Violation of: numDice is not negative.";
+        assert 0 < sides : "Violation of: sides is greater than 0.";
         for (int i = 0; i < numDice; i++) {
             Die in = new SimpleDie(sides);
             this.rep.add(in);
         }
     }
 
+    /**
+     * Returns the highest (if positive) or lowest (if negative) dice values.
+     *
+     * @param numDice
+     *            Number of dice to keep
+     * @param highLow
+     *            Top (If positive) or Bottom (If negative) dice
+     * @return if highLow == 0, 0 else if highLow > 0, top numDice values else
+     *         bottom numDice values
+     */
     public final int keepHighLow(int numDice, int highLow) {
-        this.rep.sort(VALUESORT);
+        ArrayList<Die> temp = (ArrayList<Die>) this.rep.clone();
+        temp.sort(VALUESORT);
         int result = 0;
         int totalDice = this.totalDice();
         if (highLow != 0) {
@@ -116,25 +168,43 @@ public class DiceDND extends DiceSecondary {
         return result;
     }
 
+    /**
+     * Returns all but the highest (if positive) or lowest (if negatve) dice
+     * values.
+     *
+     * @param numDice
+     *            Number of dice to ignore
+     * @param highLow
+     *            Top (If positive) or Bottom (If negative) dice
+     * @return if highLow == 0, this.currentValue() else if highLow > 0,
+     *         this.currentValue() - top numDice values else this.currentValue()
+     *         - bottom numDice values
+     */
     public final int dropHighLow(int numDice, int highLow) {
-        this.rep.sort(VALUESORT);
+        ArrayList<Die> temp = (ArrayList<Die>) this.rep.clone();
+        temp.sort(VALUESORT);
         int result = this.currentValue();
         int totalDice = this.totalDice();
         if (highLow != 0) {
             if (highLow < 0) {
                 for (int i = 1; i <= numDice && i <= totalDice; i++) {
-                    result -= this.rep.get(totalDice - i).value();
+                    result -= temp.get(totalDice - i).value();
                 }
             } else {
                 for (int i = 0; i < numDice && i < totalDice; i++) {
-                    result -= this.rep.get(i).value();
+                    result -= temp.get(i).value();
                 }
             }
         }
         return result;
     }
 
-    public final int[] newCharacter() {
+    /**
+     * Creates a new character, a size 6 int array of rolled stats.
+     *
+     * @return int[STR,CON,DEX,WIS,INT,CHA] (6 ints 3-18).
+     */
+    public static final int[] newCharacter() {
         int[] stats = new int[6];
         DiceDND charGen = new DiceDND();
         charGen.addDice(4, 6);
@@ -145,6 +215,9 @@ public class DiceDND extends DiceSecondary {
         return stats;
     }
 
+    /**
+     * Simple iterator implementation.
+     */
     private final class SimpleIt implements Iterator<Die> {
         private final Iterator<Die> it;
 
@@ -160,7 +233,7 @@ public class DiceDND extends DiceSecondary {
         @Override
         public Die next() {
             assert this.hasNext() : "Violation of: this.hasNext";
-            if (this.hasNext()) {
+            if (!this.hasNext()) {
                 throw new NoSuchElementException();
             } else {
                 return this.it.next();

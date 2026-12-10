@@ -2,22 +2,33 @@ package components.Dice;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import java.util.NoSuchElementException;
 
-public class Dice1 extends DiceSecondary {
+/**
+ * Thin implementation of enhanced methods on ArrayList.
+ *
+ */
+public class Dice1L extends DiceSecondary {
+    /**
+     * Private member.
+     */
+    private ArrayList<Die> rep;
 
-    private List<Die> rep;
-
+    /**
+     * No-argument rep constructor.
+     */
     private void createNewRep() {
         this.rep = new ArrayList<Die>();
     }
 
-    public Dice1() {
+    /**
+     * Public No-Argument constructor.
+     *
+     */
+    public Dice1L() {
         this.createNewRep();
     }
 
-    //TODO: Test Functionality
     @Override
     public final Dice newInstance() {
         try {
@@ -26,7 +37,6 @@ public class Dice1 extends DiceSecondary {
             throw new AssertionError("Invalid construction of type: "
                     + String.valueOf(e.getClass()));
         }
-        //return new Dice1().newInstance();
     }
 
     @Override
@@ -38,21 +48,26 @@ public class Dice1 extends DiceSecondary {
     public final void transferFrom(Dice in) {
         assert in != null : "Violation of: Source is not null";
         assert in != this : "Violation of: Source is not this.";
-        assert in instanceof Dice1 : "Violation of: Source is type Dice1";
+        assert in instanceof Dice1L : "Violation of: Source is type Dice1";
 
-        Dice1 out = (Dice1) in;
+        Dice1L out = (Dice1L) in;
         this.rep = out.rep;
         out.clear();
     }
 
     @Override
     public final void addDie(int sides, int pos) {
+        assert 0 < sides : "Violation of: sides is greater than 0";
+        assert (0 <= pos) && (pos < this
+                .totalDice()) : "Violation of: pos is in domain of this";
         Die in = new SimpleDie(sides);
         this.rep.add(pos, in);
     }
 
     @Override
     public final Die removeDie(int pos) {
+        assert (0 <= pos) && (pos < this
+                .totalDice()) : "Violation of: pos is in domain of this";
         return this.rep.remove(pos);
     }
 
@@ -61,6 +76,11 @@ public class Dice1 extends DiceSecondary {
         return this.rep.size();
     }
 
+    /**
+     * Rolls every die in the Dice collection.
+     *
+     * @updates all SimpleDie helper objects.
+     */
     public final void rollAll() {
         Iterator<Die> it = this.rep.iterator();
         while (it.hasNext()) {
@@ -68,6 +88,11 @@ public class Dice1 extends DiceSecondary {
         }
     }
 
+    /**
+     * Returns the current value of the Dice collection.
+     *
+     * @return sum of Die.value
+     */
     public final int currentValue() {
         Iterator<Die> it = this.rep.iterator();
         int result = 0;
@@ -82,11 +107,14 @@ public class Dice1 extends DiceSecondary {
         return new SimpleIt();
     }
 
+    /**
+     * Simple implementation of iterator.
+     */
     private final class SimpleIt implements Iterator<Die> {
         private final Iterator<Die> it;
 
         private SimpleIt() {
-            this.it = Dice1.this.rep.iterator();
+            this.it = Dice1L.this.rep.iterator();
         }
 
         @Override
@@ -97,7 +125,7 @@ public class Dice1 extends DiceSecondary {
         @Override
         public Die next() {
             assert this.hasNext() : "Violation of: this.hasNext";
-            if (this.hasNext()) {
+            if (!this.hasNext()) {
                 throw new NoSuchElementException();
             } else {
                 return this.it.next();

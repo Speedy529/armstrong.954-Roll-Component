@@ -1,12 +1,15 @@
 package components.Dice;
 
+/**
+ * Kernel methods for the Dice collection and Die helper object.
+ */
 public interface Dice extends DiceKernel {
-
     /**
      * Returns the value of the die at pos.
      *
      * @param pos
      * @return die.value()
+     * @requires 0 <= pos < this.totalDice
      */
     int value(int pos);
 
@@ -15,6 +18,7 @@ public interface Dice extends DiceKernel {
      *
      * @param pos
      * @updates Die at pos
+     * @requires 0 <= pos < this.totalDice
      */
     void roll(int pos);
 

@@ -12,6 +12,8 @@ public interface DiceKernel extends Standard<Dice>, Iterable<Dice.Die> {
      *
      * @param sides
      * @param pos
+     * @requires 0 < sides < Integer.MAX_VALUE
+     * @requires 0 <= pos <= this.totalDice
      */
     void addDie(int sides, int pos);
 
@@ -21,6 +23,7 @@ public interface DiceKernel extends Standard<Dice>, Iterable<Dice.Die> {
      * @requires dieCount(sides) > 0
      * @param pos
      * @return die at pos
+     * @requires 0 <= pos < this.totalDice
      */
     Dice.Die removeDie(int pos);
 
@@ -28,6 +31,7 @@ public interface DiceKernel extends Standard<Dice>, Iterable<Dice.Die> {
      * Returns the amount of dice in the collection.
      *
      * @return numDice
+     * @requires this != null
      */
     int totalDice();
 
